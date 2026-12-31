@@ -22,11 +22,11 @@ This repository is the **public record** of the challenge: one log entry per day
 
 <!-- DASHBOARD:START -->
 
-- **Days logged:** 1 / 100
-- **Current streak:** 🔥 **1 day(s)**
-- **Longest streak:** 1 day(s)
-- **Total focused time:** 150 min (~2.5 h)
-- **Last updated:** 2026-12-30
+- **Days logged:** 2 / 100
+- **Current streak:** 🔥 **2 day(s)**
+- **Longest streak:** 2 day(s)
+- **Total focused time:** 270 min (~4.5 h)
+- **Last updated:** 2026-12-31
 
 > Streak counts consecutive calendar days that have a log entry. Push every day so the green squares appear on GitHub.
 
@@ -74,6 +74,7 @@ _Repositories are linked as they get published; an entry before a repo exists si
 | Day | Date | Title | Project | Minutes |
 |---:|---|---|---|---:|
 | [day-001](logs/day-001.md) | 2026-12-30 | Shipped personal-chatbot + started the 100-day challenge | personal-chatbot | 150 |
+| [day-002](logs/day-002.md) | 2026-12-31 | Built & shipped the Streak Dashboard | streak-dashboard | 120 |
 
 <!-- ENTRIES:END -->
 
