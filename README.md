@@ -2,7 +2,7 @@
 
 **A real, no-shortcuts challenge to build, learn and push something to GitHub every day for 100 days.**
 
-Started **December 30, 2026** · Biniyam ([mr-bini](https://github.com/USER)) · Hawassa University 🇪🇹
+Started **December 30, 2026** · Biniyam ([mr-bini](https://github.com/USER)) · Hawassa University 
 
 This repository is the **public record** of the challenge: one log entry per day of real work. The actual code and notes live in the project repositories linked below.
 
