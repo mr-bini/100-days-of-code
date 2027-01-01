@@ -28,7 +28,7 @@ This repository is the **public record** of the challenge: one log entry per day
 - **Total focused time:** 420 min (~7.0 h)
 - **Last updated:** 2027-01-01
 
-> Streak counts consecutive calendar days that have a log entry. Push every day so the green squares appear on GitHub.
+> Streak counts consecutive calendar days that have a day folder. Push every day so the green squares appear on GitHub.
 
 <!-- DASHBOARD:END -->
 
@@ -38,11 +38,11 @@ This repository is the **public record** of the challenge: one log entry per day
 
 ```bash
 cd ~/100-days-of-code
-python3 scripts/log.py "Short title of today's work" \
+python3 scripts/log.py "Project or day title" \
   "What you actually did" --repo personal-chatbot --minutes 90
 ```
 
-This creates `day-NNN.md` right here in the repo root, refreshes the table below, commits and pushes. Add `--no-push` to commit locally only.
+This creates a folder `Day #NN - Project Name/README.md` right here in the repo root (like `100-days-of-javascript`), refreshes the table below, commits and pushes. Add `--no-push` to commit locally only.
 
 > You can also just tell your AI assistant **"log today's challenge day"** and it will run this for you.
 
@@ -71,11 +71,11 @@ _Repositories are linked as they get published; an entry before a repo exists si
 
 <!-- ENTRIES:START -->
 
-| Day | Date | Title | Project | Minutes |
+| Day | Date | Folder | Project | Minutes |
 |---:|---|---|---|---:|
-| [day-001](day-001.md) | 2026-12-30 | Shipped personal-chatbot + started the 100-day challenge | personal-chatbot | 150 |
-| [day-002](day-002.md) | 2026-12-31 | Built & shipped the Streak Dashboard | streak-dashboard | 120 |
-| [day-003](day-003.md) | 2027-01-01 | Built & shipped the Pomodoro Study Timer | pomodoro-timer | 150 |
+| Day #01 | 2026-12-30 | [Day #01 - Personal AI Chatbot](Day%20%2301%20-%20Personal%20AI%20Chatbot/README.md) | personal-chatbot | 150 |
+| Day #02 | 2026-12-31 | [Day #02 - Streak Dashboard](Day%20%2302%20-%20Streak%20Dashboard/README.md) | streak-dashboard | 120 |
+| Day #03 | 2027-01-01 | [Day #03 - Pomodoro Study Timer](Day%20%2303%20-%20Pomodoro%20Study%20Timer/README.md) | pomodoro-timer | 150 |
 
 <!-- ENTRIES:END -->
 
