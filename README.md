@@ -42,7 +42,7 @@ python3 scripts/log.py "Short title of today's work" \
   "What you actually did" --repo personal-chatbot --minutes 90
 ```
 
-This creates `logs/day-NNN.md`, refreshes the table below, commits and pushes. Add `--no-push` to commit locally only.
+This creates `day-NNN.md` right here in the repo root, refreshes the table below, commits and pushes. Add `--no-push` to commit locally only.
 
 > You can also just tell your AI assistant **"log today's challenge day"** and it will run this for you.
 
@@ -73,9 +73,9 @@ _Repositories are linked as they get published; an entry before a repo exists si
 
 | Day | Date | Title | Project | Minutes |
 |---:|---|---|---|---:|
-| [day-001](logs/day-001.md) | 2026-12-30 | Shipped personal-chatbot + started the 100-day challenge | personal-chatbot | 150 |
-| [day-002](logs/day-002.md) | 2026-12-31 | Built & shipped the Streak Dashboard | streak-dashboard | 120 |
-| [day-003](logs/day-003.md) | 2027-01-01 | Built & shipped the Pomodoro Study Timer | pomodoro-timer | 150 |
+| [day-001](day-001.md) | 2026-12-30 | Shipped personal-chatbot + started the 100-day challenge | personal-chatbot | 150 |
+| [day-002](day-002.md) | 2026-12-31 | Built & shipped the Streak Dashboard | streak-dashboard | 120 |
+| [day-003](day-003.md) | 2027-01-01 | Built & shipped the Pomodoro Study Timer | pomodoro-timer | 150 |
 
 <!-- ENTRIES:END -->
 

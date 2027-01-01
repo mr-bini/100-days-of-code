@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily logger for the 100-days-of-code challenge.
 
-Creates logs/day-NNN.md, refreshes the README dashboard and entry table,
+Creates day-NNN.md in the repo root, refreshes the README dashboard and entry table,
 then commits and (when an `origin` remote exists) pushes.
 
 Usage:
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOGS = ROOT / "logs"
+DAYS_DIR = ROOT
 README = ROOT / "README.md"
 
 DAY_FILE_RE = re.compile(r"day-(\d+)\.md$")
@@ -38,9 +38,9 @@ ENT_END = "<!-- ENTRIES:END -->"
 # --------------------------------------------------------------------------- #
 def existing_entries():
     entries = []
-    if not LOGS.exists():
+    if not DAYS_DIR.exists():
         return entries
-    for path in sorted(LOGS.glob("day-*.md")):
+    for path in sorted(DAYS_DIR.glob("day-*.md")):
         match = DAY_FILE_RE.search(path.name)
         if not match:
             continue
@@ -121,7 +121,7 @@ def render_table(entries):
     for e in entries:
         title = e["title"].replace("|", "\\|") or "—"
         repo = e["repo"].replace("|", "\\|") or "—"
-        link = f"[day-{e['day']:03d}](logs/day-{e['day']:03d}.md)"
+        link = f"[day-{e['day']:03d}](day-{e['day']:03d}.md)"
         mins = str(e["minutes"]) if e["minutes"] else "—"
         lines.append(
             f"| {link} | {e['date']} | {title} | {repo} | {mins} |"
@@ -200,7 +200,7 @@ def main(argv=None):
     parser.add_argument("--no-push", action="store_true", help="Commit but do not push")
     args = parser.parse_args(argv)
 
-    LOGS.mkdir(parents=True, exist_ok=True)
+    DAYS_DIR.mkdir(parents=True, exist_ok=True)
     entries = existing_entries()
     today = dt.date.today().isoformat()
 
@@ -238,7 +238,7 @@ minutes: {args.minutes}
 
 - 
 """
-    log_path = LOGS / f"day-{day:03d}.md"
+    log_path = DAYS_DIR / f"day-{day:03d}.md"
     log_path.write_text(content, encoding="utf-8")
 
     entries = existing_entries()
