@@ -258,6 +258,10 @@ def main(argv=None) -> int:
         "--copy-from", type=Path,
         help="Local project folder whose code should be copied into the day folder",
     )
+    parser.add_argument(
+        "--post", action="store_true",
+        help="Post this day to the @benjamin_w_1 Telegram channel",
+    )
     args = parser.parse_args(argv)
 
     entries = existing_entries()
@@ -324,6 +328,11 @@ minutes: {args.minutes}
     print(f"🔥 Streak: {current} day(s) | total logged: {total}/100")
 
     commit_and_push(day, safe_title, args.no_push)
+    if args.post:
+        poster = ROOT / "scripts" / "telegram_post.py"
+        result = subprocess.run([sys.executable, str(poster), "--day", str(day)])
+        if result.returncode != 0:
+            print("⚠️  Telegram post failed (commit is saved)")
     return 0
 
 
