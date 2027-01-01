@@ -1,0 +1,23 @@
+{
+  "name": "personal-ai-chatbot",
+  "version": "1.0.0",
+  "description": "A private, local-first AI chatbot with Ollama and Gemini support, voice, file uploads and persistent memory. Zero npm dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai",
+    "chatbot",
+    "ollama",
+    "gemini",
+    "local-first",
+    "voice",
+    "nodejs"
+  ],
+  "author": "mr-bini",
+  "license": "MIT"
+}

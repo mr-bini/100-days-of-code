@@ -39,10 +39,10 @@ This repository is the **public record** of the challenge: one log entry per day
 ```bash
 cd ~/100-days-of-code
 python3 scripts/log.py "Project or day title" \
-  "What you actually did" --repo personal-chatbot --minutes 90
+  "What you actually did" --repo my-repo --copy-from ~/my-repo --minutes 90
 ```
 
-This creates a folder `Day #NN - Project Name/README.md` right here in the repo root (like `100-days-of-javascript`), refreshes the table below, commits and pushes. Add `--no-push` to commit locally only.
+This creates `Day #NN - Project Name/` right here in the repo root, copies the project's code into it (via `--copy-from`, respecting its `.gitignore`), refreshes the table below, commits and pushes. Add `--no-push` to commit locally only.
 
 > You can also just tell your AI assistant **"log today's challenge day"** and it will run this for you.
 

@@ -26,4 +26,10 @@ Built a brand-new zero-dependency web app from scratch: `streak-dashboard`. `bui
 
 ---
 
+## 📂 Code in this folder
+
+All source files from [`streak-dashboard`](https://github.com/mr-bini/streak-dashboard) are right here — `index.html`, `styles.css`, `app.js`, `build.py`, `tests/`, etc. Setup notes are in [`PROJECT-README.md`](PROJECT-README.md).
+
+---
+
 🖼️ _Screenshot: https://mr-bini.github.io/streak-dashboard/_

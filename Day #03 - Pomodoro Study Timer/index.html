@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A zero-dependency Pomodoro study timer with tasks, session stats and dark/light theme.">
+  <title>Pomodoro Study Timer · @mr-bini</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="focus">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <span class="badge">🍅 POMODORO STUDY TIMER</span>
+        <h1>Focus, one session at a time.</h1>
+        <p class="muted">25 min focus · 5 min short break · 15 min long break</p>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☀️</button>
+    </header>
+
+    <main class="timer-card">
+      <div class="tabs" role="tablist" aria-label="Timer mode">
+        <button class="tab active" data-mode="focus" type="button">Focus</button>
+        <button class="tab" data-mode="short" type="button">Short break</button>
+        <button class="tab" data-mode="long" type="button">Long break</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-bg" cx="120" cy="120" r="104"></circle>
+          <circle id="ring-progress" class="ring-fg" cx="120" cy="120" r="104"></circle>
+        </svg>
+        <div class="ring-center">
+          <div id="display" class="time">25:00</div>
+          <div id="mode-label" class="mode-label">FOCUS</div>
+          <div id="active-task" class="active-task"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn" class="btn primary" type="button">▶ Start</button>
+        <button id="reset-btn" class="btn" type="button">↺ Reset</button>
+        <button id="skip-btn" class="btn" type="button">⏭ Skip</button>
+      </div>
+
+      <details class="settings">
+        <summary>⚙️ Settings</summary>
+        <div class="settings-grid">
+          <label>Focus (min)<input id="set-focus" type="number" min="1" max="180" value="25"></label>
+          <label>Short break (min)<input id="set-short" type="number" min="1" max="60" value="5"></label>
+          <label>Long break (min)<input id="set-long" type="number" min="1" max="60" value="15"></label>
+          <label class="check-row"><input id="set-sound" type="checkbox" checked> Sound alert</label>
+        </div>
+      </details>
+    </main>
+
+    <section id="stats" class="stats" aria-label="Focus statistics"></section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Tasks</h2>
+        <p class="muted">Click a task to focus on it</p>
+        <form id="task-form" class="task-form">
+          <input id="task-input" type="text" placeholder="e.g. Study Chapter 3 polynomials" maxlength="120" required>
+          <button class="btn primary small" type="submit">Add</button>
+        </form>
+        <ul id="tasks" class="tasks"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Recent sessions</h2>
+        <p class="muted">Saved locally in your browser</p>
+        <div id="history" class="history"></div>
+      </section>
+    </div>
+
+    <footer>
+      <p>
+        Built by <a href="https://github.com/mr-bini" target="_blank" rel="noopener">@mr-bini</a>
+        · Part of <a href="https://github.com/mr-bini/100-days-of-code" target="_blank" rel="noopener">100 Days of Building</a>
+        · <a href="https://github.com/mr-bini/pomodoro-timer" target="_blank" rel="noopener">source</a>
+      </p>
+      <p class="muted">Shortcuts: Space = start/pause · R = reset</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="timer-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

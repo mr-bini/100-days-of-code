@@ -25,4 +25,10 @@ Published my first public repository: `personal-chatbot`, a zero-dependency Node
 
 ---
 
+## 📂 Code in this folder
+
+All source files from [`personal-chatbot`](https://github.com/mr-bini/personal-chatbot) are right here — open `server.js`, `public/`, `package.json`, etc. Setup notes are in [`PROJECT-README.md`](PROJECT-README.md). Your private `data/` (chats, memory, settings, uploads) is **not** included.
+
+---
+
 🖼️ _Screenshot: link to a demo or add one here_

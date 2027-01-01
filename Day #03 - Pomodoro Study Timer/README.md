@@ -26,4 +26,10 @@ Built a brand-new zero-dependency web app from scratch: `pomodoro-timer`. Focus/
 
 ---
 
+## 📂 Code in this folder
+
+All source files from [`pomodoro-timer`](https://github.com/mr-bini/pomodoro-timer) are right here — `index.html`, `styles.css`, `timer-core.js`, `app.js`, `tests/`, etc. Setup notes are in [`PROJECT-README.md`](PROJECT-README.md).
+
+---
+
 🖼️ _Screenshot: https://mr-bini.github.io/pomodoro-timer/_

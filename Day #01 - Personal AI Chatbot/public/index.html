@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal AI Chatbot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c8cff'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo">✦</div>
+        <div class="brand-text">
+          <strong id="brandName">Nova</strong>
+          <span class="status" id="status"><span class="dot"></span> Checking…</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" title="Close menu">✕</button>
+      </div>
+
+      <button class="new-chat" id="newChatBtn">＋ <span>New chat</span></button>
+
+      <div class="search-wrap">
+        <input type="search" id="searchChats" placeholder="Search chats…" aria-label="Search chats" />
+      </div>
+
+      <div class="chat-list" id="chatList"></div>
+
+      <div class="sidebar-footer">
+        <button class="side-link" id="personaBtn">🎭 <span>Persona</span></button>
+        <button class="side-link" id="memoryBtn">🧠 <span>Memory</span><span class="badge" id="memoryCount">0</span></button>
+        <button class="side-link" id="settingsBtn">⚙️ <span>Settings</span></button>
+        <button class="side-link" id="themeBtn">🌙 <span>Theme</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
+        <div class="topbar-title" id="chatTitle">New chat</div>
+        <div class="topbar-actions">
+          <select id="modeSelect" class="mode-select" aria-label="Chat mode"></select>
+          <button class="icon-btn" id="speakToggleBtn" title="Read replies aloud">🔇</button>
+          <button class="icon-btn" id="exportBtn" title="Export chat as Markdown">⇩</button>
+          <button class="icon-btn" id="deleteChatBtn" title="Delete chat">🗑</button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon" id="welcomeIcon">✦</div>
+          <h1 id="welcomeTitle">Hi, I'm Nova</h1>
+          <p>Your assistant, tutor, coding partner, and companion — all in one private local app.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me plan my week with 3 priorities and a simple daily checklist.">
+              <span>📋</span><strong>Plan my week</strong><small>Assistant mode</small>
+            </button>
+            <button class="suggestion" data-prompt="Explain how neural networks work like I'm 15, then give me a 2-question quiz.">
+              <span>🎓</span><strong>Teach me something</strong><small>Tutor mode</small>
+            </button>
+            <button class="suggestion" data-prompt="Write a small Node.js script that reads a JSON file and prints its keys.">
+              <span>💻</span><strong>Write some code</strong><small>Coding mode</small>
+            </button>
+            <button class="suggestion" data-prompt="I'm feeling stuck on a decision. Can you help me think it through?">
+              <span>💬</span><strong>Talk it through</strong><small>Companion mode</small>
+            </button>
+          </div>
+          <div class="tip">Attach files or use voice · Commands: <code>/mode tutor</code> · <code>/remember your fact</code></div>
+        </div>
+      </section>
+
+      <div class="composer-wrap">
+        <div class="composer" id="composer">
+          <div class="composer-main">
+            <div class="attachments-bar" id="attachmentsBar" hidden></div>
+            <textarea id="input" rows="1" placeholder="Message Nova…  (Enter to send, Shift+Enter for new line)"></textarea>
+          </div>
+          <div class="composer-tools">
+            <input type="file" id="fileInput" multiple hidden
+              accept="image/png,image/jpeg,image/webp,image/heic,image/heif,application/pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.odp,.ods,.txt,.md,.csv,.json,.html,.xml,.yaml,.yml,.js,.ts,.py,.java,.c,.cpp,.go,.rs,.sh,.sql,.css" />
+            <button class="tool-btn" id="attachBtn" title="Attach image, PDF, Office doc, or text/code file">📎</button>
+            <button class="tool-btn mic-btn" id="micBtn" title="Voice input (click to speak)">🎤</button>
+            <button class="send-btn" id="sendBtn" title="Send">➤</button>
+            <button class="stop-btn" id="stopBtn" title="Stop" hidden>■</button>
+          </div>
+        </div>
+        <div class="composer-foot" id="composerFoot">Private &amp; local — chats stay on this computer, sent only to Gemini.</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Persona setup modal -->
+  <div class="modal-backdrop" id="personaModal" hidden>
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2>Persona setup</h2>
+        <button class="icon-btn" data-close="personaModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Pick a starting persona <span class="hint">customize anything below</span></label>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+        <div class="row row-2">
+          <div class="field">
+            <label for="settingAvatar">Avatar</label>
+            <input type="text" id="settingAvatar" maxlength="8" placeholder="✦" />
+          </div>
+          <div class="field">
+            <label for="settingName">Name</label>
+            <input type="text" id="settingName" placeholder="Nova" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="settingPersona">Personality &amp; tone</label>
+          <textarea id="settingPersona" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="settingInstructions">Custom instructions</label>
+          <textarea id="settingInstructions" rows="4" placeholder="e.g. Reply in Spanish. Keep answers under 5 lines. Always include a short checklist."></textarea>
+        </div>
+        <div class="field">
+          <label for="personaMode">Default mode for new chats</label>
+          <select id="personaMode"></select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" data-close="personaModal">Cancel</button>
+        <button class="btn primary" id="savePersonaBtn">Save persona</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Settings</h2>
+        <button class="icon-btn" data-close="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="settingProvider">AI provider</label>
+          <select id="settingProvider">
+            <option value="gemini">Gemini (free API key, online)</option>
+            <option value="ollama">Local (Ollama, no key, private/offline)</option>
+          </select>
+          <small id="providerHint">Choose where replies come from.</small>
+        </div>
+
+        <div id="geminiSettings">
+          <div class="field key-field">
+            <label for="apiKey">Gemini API key <span class="hint">free tier</span></label>
+            <div class="row">
+              <input type="password" id="apiKey" placeholder="AIza…" autocomplete="off" />
+              <button class="btn" id="saveKeyBtn">Save key</button>
+            </div>
+            <small>Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Stored locally in <code>.env</code>.</small>
+          </div>
+          <div class="field">
+            <label for="settingModel">Gemini model</label>
+            <select id="settingModel">
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (fast, free-tier friendly)</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash (balanced)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (stronger)</option>
+              <option value="gemini-helium">gemini-helium (fast &amp; capable)</option>
+              <option value="gemini-4-neon">gemini-4-neon (frontier)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon (deepest reasoning)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ollamaSettings" hidden>
+          <div class="field">
+            <label for="settingOllamaUrl">Ollama URL</label>
+            <input type="text" id="settingOllamaUrl" placeholder="http://127.0.0.1:11434" />
+          </div>
+          <div class="field">
+            <label for="settingOllamaModel">Local model</label>
+            <div class="row">
+              <select id="settingOllamaModel"></select>
+              <button class="btn" id="refreshOllamaBtn" type="button">Refresh</button>
+            </div>
+            <small id="ollamaStatus">Checking Ollama…</small>
+          </div>
+          <div class="field">
+            <small class="muted">No API key needed. Runs on this computer. If no models appear, run <code>docker exec -it ollama ollama pull llama3.2:3b</code>.</small>
+          </div>
+        </div>
+        <div class="field">
+          <label>Voice</label>
+          <select id="settingVoiceLang">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="es-ES">Español (España)</option>
+            <option value="es-MX">Español (México)</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="fr-FR">Français</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="it-IT">Italiano</option>
+          </select>
+          <label class="check"><input type="checkbox" id="settingAutoSpeak" /> Read replies aloud automatically</label>
+          <label class="check"><input type="checkbox" id="settingVoiceAutoSend" /> Send automatically after speaking</label>
+          <small>Voice uses your browser's built-in speech recognition and speech synthesis (best in Chrome or Edge).</small>
+        </div>
+        <div class="field">
+          <button class="btn" id="openPersonaFromSettings">🎭 Edit persona &amp; name…</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" data-close="settingsModal">Cancel</button>
+        <button class="btn primary" id="saveSettingsBtn">Save settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Memory modal -->
+  <div class="modal-backdrop" id="memoryModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Personal memory</h2>
+        <button class="icon-btn" data-close="memoryModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Things your chatbot remembers in every chat. You can also type <code>/remember …</code> in chat.</p>
+        <div class="row">
+          <input type="text" id="memoryInput" placeholder="e.g. I live in Medellín and I'm learning Python" />
+          <button class="btn primary" id="addMemoryBtn">Add</button>
+        </div>
+        <div class="memory-list" id="memoryList"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" data-close="memoryModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

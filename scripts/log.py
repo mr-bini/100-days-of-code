@@ -14,10 +14,45 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import re
+import shutil
 import subprocess
 import sys
 import urllib.parse
 from pathlib import Path
+
+
+def copy_project_code(src: Path, dst: Path) -> list[str]:
+    """Copy a project's source files into a day folder, respecting .gitignore."""
+    ignore_names = {".git", "__pycache__", ".DS_Store", "Thumbs.db"}
+    gitignore = src / ".gitignore"
+    if gitignore.exists():
+        for raw in gitignore.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "*" in line:
+                continue
+            line = line.rstrip("/").lstrip("/")
+            if "/" in line:  # nested path patterns are not needed here
+                continue
+            ignore_names.add(line)
+
+    def suffix_ignored(name: str) -> bool:
+        return name in ignore_names or name.endswith((".pyc", ".pyo", ".swp"))
+
+    copied = []
+    for item in sorted(src.iterdir()):
+        if suffix_ignored(item.name):
+            continue
+        target = dst / ("PROJECT-README.md" if item.name == "README.md" else item.name)
+        if item.is_dir():
+            shutil.copytree(
+                item, target,
+                ignore=lambda _d, names: [n for n in names if suffix_ignored(n)],
+                dirs_exist_ok=True,
+            )
+        else:
+            shutil.copy2(item, target)
+        copied.append(target.name)
+    return copied
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
@@ -219,6 +254,10 @@ def main(argv=None) -> int:
     parser.add_argument("--repo", default="", help="Main repo name, e.g. edx-tui")
     parser.add_argument("--minutes", type=int, default=0, help="Minutes spent")
     parser.add_argument("--no-push", action="store_true", help="Commit but do not push")
+    parser.add_argument(
+        "--copy-from", type=Path,
+        help="Local project folder whose code should be copied into the day folder",
+    )
     args = parser.parse_args(argv)
 
     entries = existing_entries()
@@ -237,6 +276,12 @@ def main(argv=None) -> int:
     folder_name = f"Day #{day:02d} - {safe_title}"
     folder = ROOT / folder_name
     folder.mkdir(parents=True, exist_ok=True)
+    if args.copy_from:
+        if not args.copy_from.is_dir():
+            print(f"Error: --copy-from folder not found: {args.copy_from}", file=sys.stderr)
+            return 1
+        copied = copy_project_code(args.copy_from, folder)
+        print(f"📂 Copied {len(copied)} project items into {folder_name}/")
 
     body = args.body.strip() or "- "
     repo_link = (
