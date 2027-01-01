@@ -22,11 +22,11 @@ This repository is the **public record** of the challenge: one log entry per day
 
 <!-- DASHBOARD:START -->
 
-- **Days logged:** 2 / 100
-- **Current streak:** 🔥 **2 day(s)**
-- **Longest streak:** 2 day(s)
-- **Total focused time:** 270 min (~4.5 h)
-- **Last updated:** 2026-12-31
+- **Days logged:** 3 / 100
+- **Current streak:** 🔥 **3 day(s)**
+- **Longest streak:** 3 day(s)
+- **Total focused time:** 420 min (~7.0 h)
+- **Last updated:** 2027-01-01
 
 > Streak counts consecutive calendar days that have a log entry. Push every day so the green squares appear on GitHub.
 
@@ -75,6 +75,7 @@ _Repositories are linked as they get published; an entry before a repo exists si
 |---:|---|---|---|---:|
 | [day-001](logs/day-001.md) | 2026-12-30 | Shipped personal-chatbot + started the 100-day challenge | personal-chatbot | 150 |
 | [day-002](logs/day-002.md) | 2026-12-31 | Built & shipped the Streak Dashboard | streak-dashboard | 120 |
+| [day-003](logs/day-003.md) | 2027-01-01 | Built & shipped the Pomodoro Study Timer | pomodoro-timer | 150 |
 
 <!-- ENTRIES:END -->
 
