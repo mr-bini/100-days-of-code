@@ -54,19 +54,6 @@ See **[`roadmap/100-day-plan.md`](roadmap/100-day-plan.md)** — a personalized 
 
 ---
 
-## 📦 Projects in this challenge
-
-| Project | What it is | Repository |
-|---|---|---|
-| **personal-chatbot** | Zero-dependency, local-first AI chatbot — Ollama/Gemini, voice, uploads, memory | [mr-bini/personal-chatbot](https://github.com/mr-bini/personal-chatbot) |
-| **edx-tui** | Terminal client for the Hawassa University LMS — courses, quizzes, PDF & video | [mr-bini/edx-tui](https://github.com/mr-bini/edx-tui) |
-| **math1011-notes** | MATH1011 Mathematics for Natural Sciences — course notes | [mr-bini/math1011-notes](https://github.com/mr-bini/math1011-notes) |
-| **math-tutor** | Chapter 3 progress and worked examples | [mr-bini/math-tutor](https://github.com/mr-bini/math-tutor) |
-
-_Repositories are linked as they get published; an entry before a repo exists simply records the work locally._
-
----
-
 ## 📅 Log entries
 
 <!-- ENTRIES:START -->
