@@ -119,10 +119,16 @@ def main(argv=None) -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--welcome", action="store_true", help="Post the welcome message")
     group.add_argument("--day", type=int, help="Post a summary of Day #NN")
+    group.add_argument("--text", help="Send a custom message")
     parser.add_argument("--dry-run", action="store_true", help="Print only, do not send")
     args = parser.parse_args(argv)
 
-    text = welcome_message() if args.welcome else day_message(args.day)
+    if args.text:
+        text = args.text
+    elif args.welcome:
+        text = welcome_message()
+    else:
+        text = day_message(args.day)
     return send(text, get_token(), args.dry_run)
 
 
